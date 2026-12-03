@@ -8,6 +8,10 @@ on:
   # Manual trigger via GitHub UI
   workflow_dispatch:
 
+  # TEST ONLY: run on push to this branch in the fork.
+  push:
+    branches: [weekly-link-check-test]
+
 permissions:
   contents: read
   issues: write
