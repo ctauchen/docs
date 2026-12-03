@@ -15,8 +15,14 @@ permissions:
 jobs:
   link-check:
     name: Build, serve, and crawl the docs
-    runs-on: ubuntu-latest
+    # Playwright 1.55 cannot install browsers on Ubuntu 26.04, which ubuntu-latest now points to.
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
+    # An explicit bash shell adds pipefail, so a failed crawl fails the step even though its
+    # output goes through tee.
+    defaults:
+      run:
+        shell: bash
 
     steps:
       - name: Checkout
